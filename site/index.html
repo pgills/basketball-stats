@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101712">
+    <meta name="description" content="A quick, thumb-friendly live basketball stat tracker.">
+    <title>Hoop Count — Live Player Stats</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Hoop Count home">
+          <span class="brand-mark" aria-hidden="true">HC</span>
+          <span class="brand-name">HOOP COUNT</span>
+        </a>
+        <nav class="quarters" aria-label="Current quarter">
+          <span class="quarter-label">QUARTER</span>
+          <div class="quarter-options">
+            <button type="button" class="quarter-button" data-quarter="1" aria-label="Set quarter 1" aria-pressed="true">1</button>
+            <button type="button" class="quarter-button" data-quarter="2" aria-label="Set quarter 2" aria-pressed="false">2</button>
+            <button type="button" class="quarter-button" data-quarter="3" aria-label="Set quarter 3" aria-pressed="false">3</button>
+            <button type="button" class="quarter-button" data-quarter="4" aria-label="Set quarter 4" aria-pressed="false">4</button>
+          </div>
+        </nav>
+      </header>
+
+      <label class="player-field">
+        <span class="visually-hidden">Player name (optional)</span>
+        <input id="player-name" type="text" maxlength="32" autocomplete="off" placeholder="Add player name">
+        <span class="player-hint" aria-hidden="true">PLAYER</span>
+      </label>
+
+      <section class="scoreboard" aria-label="Game stats">
+        <div class="points-card">
+          <div class="points-heading">
+            <span class="eyebrow">TOTAL POINTS</span>
+            <span class="points-icon" aria-hidden="true">+</span>
+          </div>
+          <div id="total-points" class="total-points" aria-live="polite">0</div>
+          <div class="points-breakdown">
+            <div class="breakdown-item">
+              <span class="breakdown-label"><span class="dot dot-three"></span>3PT</span>
+              <span id="three-points" class="breakdown-value">0 <small>PTS</small></span>
+            </div>
+            <span class="breakdown-divider" aria-hidden="true"></span>
+            <div class="breakdown-item">
+              <span class="breakdown-label"><span class="dot dot-two"></span>2PT</span>
+              <span id="two-points" class="breakdown-value">0 <small>PTS</small></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="other-stats">
+          <div class="stat-card">
+            <span class="stat-label">REBOUNDS</span>
+            <span id="rebound-total" class="stat-value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">ASSISTS</span>
+            <span id="assist-total" class="stat-value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">BLOCKS</span>
+            <span id="block-total" class="stat-value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">STEALS</span>
+            <span id="steal-total" class="stat-value">0</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Record a stat">
+        <div class="controls-heading">
+          <div>
+            <h1>Log a play</h1>
+            <p>Tap to add <span aria-hidden="true">·</span> Hold to undo</p>
+          </div>
+          <span class="hold-indicator" aria-hidden="true"><span class="hold-indicator-dot"></span> HOLD −1</span>
+        </div>
+        <div class="stat-buttons">
+          <button type="button" class="stat-button scoring-button" data-stat="threes" data-label="3-point shots">
+            <span class="button-title"><span class="button-badge">3</span> 3-POINTER</span>
+            <span class="button-count" id="threes-count">0</span>
+          </button>
+          <button type="button" class="stat-button scoring-button" data-stat="twos" data-label="2-point shots">
+            <span class="button-title"><span class="button-badge">2</span> 2-POINTER</span>
+            <span class="button-count" id="twos-count">0</span>
+          </button>
+          <button type="button" class="stat-button" data-stat="rebounds" data-label="rebounds">
+            <span class="button-title">REBOUND</span>
+            <span class="button-count" id="rebounds-count">0</span>
+          </button>
+          <button type="button" class="stat-button" data-stat="assists" data-label="assists">
+            <span class="button-title">ASSIST</span>
+            <span class="button-count" id="assists-count">0</span>
+          </button>
+          <button type="button" class="stat-button" data-stat="blocks" data-label="blocks">
+            <span class="button-title">BLOCK</span>
+            <span class="button-count" id="blocks-count">0</span>
+          </button>
+          <button type="button" class="stat-button" data-stat="steals" data-label="steals">
+            <span class="button-title">STEAL</span>
+            <span class="button-count" id="steals-count">0</span>
+          </button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <button type="button" id="share-button" class="footer-button share-button">
+          <span aria-hidden="true">↗</span> SHARE BOX SCORE
+        </button>
+        <button type="button" id="reset-button" class="footer-button reset-button">NEW GAME</button>
+      </footer>
+
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+      <textarea id="share-summary" class="share-summary" aria-label="Box score summary" readonly hidden></textarea>
+    </main>
+  </body>
+</html>
