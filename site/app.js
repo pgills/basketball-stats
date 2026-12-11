@@ -148,7 +148,7 @@
   function buildSummary() {
     const player = state.player.trim() || "Player";
     const points = state.stats.threes * 3 + state.stats.twos * 2;
-    return `${player} — Game stats (Q${state.quarter})\n`
+    return `${player} — Game stats\n`
       + `PTS ${points} (${state.stats.threes * 3} on 3s, ${state.stats.twos * 2} on 2s) · `
       + `REB ${state.stats.rebounds} · AST ${state.stats.assists} · `
       + `BLK ${state.stats.blocks} · STL ${state.stats.steals}`;
