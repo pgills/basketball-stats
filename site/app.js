@@ -60,8 +60,17 @@
 
   function render() {
     const totalPoints = state.stats.threes * 3 + state.stats.twos * 2;
+    const doubleDoubleStats = [
+      totalPoints,
+      state.stats.rebounds,
+      state.stats.assists,
+      state.stats.blocks,
+      state.stats.steals,
+    ];
+    const hasDoubleDouble = doubleDoubleStats.filter((stat) => stat >= 10).length >= 2;
     document.querySelector("#player-name").value = state.player;
     document.querySelector("#total-points").textContent = totalPoints;
+    document.querySelector("#double-double-tag").hidden = !hasDoubleDouble;
     document.querySelector("#three-points").innerHTML = `${state.stats.threes * 3} <small>PTS</small>`;
     document.querySelector("#two-points").innerHTML = `${state.stats.twos * 2} <small>PTS</small>`;
     document.querySelector("#rebound-total").textContent = state.stats.rebounds;

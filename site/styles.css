@@ -224,6 +224,27 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
+.points-value-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.double-double-tag:not([hidden]) {
+  flex: 0 0 auto;
+  margin-top: 5px;
+  padding: 5px 9px;
+  border: 1px solid rgb(193 250 99 / 35%);
+  border-radius: 999px;
+  background: rgb(193 250 99 / 12%);
+  color: var(--lime);
+  font-size: 9px;
+  font-weight: 750;
+  line-height: 1;
+  white-space: nowrap;
+}
+
 .points-breakdown {
   position: absolute;
   right: 16px;

@@ -8,6 +8,7 @@ Open `site/index.html` in a browser or serve the `site` directory with any stati
 
 - Tap a stat button to add one.
 - Press and hold a stat button to remove one; supported devices also provide haptic feedback.
+- Earn a **Double Double** tag by reaching 10 or more in any two of points, rebounds, assists, blocks, or steals.
 - Use **Share box score** to open the device share sheet or copy a text summary for a message.
 - Use **New game** to clear the current player and stats after confirming.
 
