@@ -202,18 +202,6 @@ button {
   letter-spacing: 1.7px;
 }
 
-.points-icon {
-  display: grid;
-  width: 23px;
-  height: 23px;
-  place-items: center;
-  border-radius: 50%;
-  background: rgb(193 250 99 / 12%);
-  color: var(--lime);
-  font-size: 17px;
-  font-weight: 500;
-}
-
 .total-points {
   margin-top: -3px;
   color: var(--lime);
