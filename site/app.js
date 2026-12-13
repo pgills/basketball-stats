@@ -6,6 +6,7 @@
     stats: {
       threes: 0,
       twos: 0,
+      freeThrows: 0,
       rebounds: 0,
       assists: 0,
       blocks: 0,
@@ -13,6 +14,7 @@
     },
   };
   const STAT_KEYS = Object.keys(EMPTY_GAME.stats);
+  const REQUIRED_STAT_KEYS = STAT_KEYS.filter((key) => key !== "freeThrows");
   const statusMessage = document.querySelector("#status-message");
   const shareSummary = document.querySelector("#share-summary");
   let state = loadGame();
@@ -27,7 +29,9 @@
       && value.quarter <= 4
       && value.stats !== null
       && typeof value.stats === "object"
-      && STAT_KEYS.every((key) => Number.isSafeInteger(value.stats[key]) && value.stats[key] >= 0);
+      && REQUIRED_STAT_KEYS.every((key) => Number.isSafeInteger(value.stats[key]) && value.stats[key] >= 0)
+      && (value.stats.freeThrows === undefined
+        || (Number.isSafeInteger(value.stats.freeThrows) && value.stats.freeThrows >= 0));
   }
 
   function loadGame() {
@@ -35,7 +39,10 @@
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved === null) return structuredClone(EMPTY_GAME);
       const parsed = JSON.parse(saved);
-      if (isValidGame(parsed)) return parsed;
+      if (isValidGame(parsed)) {
+        parsed.stats.freeThrows ??= 0;
+        return parsed;
+      }
       showStatus("Saved game data was invalid. Starting a new game.");
     } catch {
       showStatus("Could not load the saved game. Starting a new game.");
@@ -59,7 +66,7 @@
   }
 
   function render() {
-    const totalPoints = state.stats.threes * 3 + state.stats.twos * 2;
+    const totalPoints = state.stats.threes * 3 + state.stats.twos * 2 + state.stats.freeThrows;
     const doubleDoubleStats = [
       totalPoints,
       state.stats.rebounds,
@@ -73,6 +80,7 @@
     document.querySelector("#double-double-tag").hidden = !hasDoubleDouble;
     document.querySelector("#three-points").innerHTML = `${state.stats.threes * 3} <small>PTS</small>`;
     document.querySelector("#two-points").innerHTML = `${state.stats.twos * 2} <small>PTS</small>`;
+    document.querySelector("#free-throw-points").innerHTML = `${state.stats.freeThrows} <small>PTS</small>`;
     document.querySelector("#rebound-total").textContent = state.stats.rebounds;
     document.querySelector("#assist-total").textContent = state.stats.assists;
     document.querySelector("#block-total").textContent = state.stats.blocks;
@@ -156,9 +164,10 @@
 
   function buildSummary() {
     const player = state.player.trim() || "Player";
-    const points = state.stats.threes * 3 + state.stats.twos * 2;
+    const points = state.stats.threes * 3 + state.stats.twos * 2 + state.stats.freeThrows;
     return `${player} — Game stats\n`
-      + `PTS ${points} (${state.stats.threes * 3} on 3s, ${state.stats.twos * 2} on 2s) · `
+      + `PTS ${points} (${state.stats.threes * 3} on 3s, ${state.stats.twos * 2} on 2s, `
+      + `${state.stats.freeThrows} on free throws) · `
       + `REB ${state.stats.rebounds} · AST ${state.stats.assists} · `
       + `BLK ${state.stats.blocks} · STL ${state.stats.steals}`;
   }
