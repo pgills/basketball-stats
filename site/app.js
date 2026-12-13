@@ -102,10 +102,11 @@
 
   function changeStat(key, amount) {
     const next = state.stats[key] + amount;
-    if (next < 0 || !Number.isSafeInteger(next)) return;
+    if (next < 0 || !Number.isSafeInteger(next)) return false;
     state.stats[key] = next;
     saveGame();
     render();
+    return true;
   }
 
   function vibrate() {
@@ -120,9 +121,8 @@
       if (event.pointerType === "mouse" && event.button !== 0) return;
       longPressHandled = false;
       pressTimer = setTimeout(() => {
-        longPressHandled = true;
-        changeStat(button.dataset.stat, -1);
-        vibrate();
+        longPressHandled = changeStat(button.dataset.stat, -1);
+        if (longPressHandled) vibrate();
       }, 500);
     });
 
